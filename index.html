@@ -2,1110 +2,1065 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Soraia Santos — Cabeleireiro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soraia Santos — Cabeleireiro em Ferreiros, Braga</title>
+  <meta name="description" content="Salão de cabeleireiro da Soraia Santos em Ferreiros, Braga. Colorações, penteados de cerimónia, noivas e tratamentos de reconstrução. Atendimento por marcação." />
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <meta property="og:site_name" content="Soraia Santos">
-  <meta name="application-name" content="Soraia Santos - Cabeleireiro" />
+  <meta name="theme-color" content="#F8F7F4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --cream: #FBF6EC;
-      --cream-deep: #F1E7D4;
-      --parchment: #EADFC7;
-      --linen: #DCCEB0;
-      --espresso: #3B2A1E;
-      --espresso-soft: #6B5642;
-      --espresso-mute: #8C7B68;
-      --gold: #B08A4E;
-      --gold-light: #D9BC85;
-      --gold-deep: #8A6A34;
-      --white: #FFFDF8;
-      --black: #221812;
+      /* Styleguide */
+      --paper: #F8F7F4;
+      --stone: #EBE8E2;
+      --ink: #222426;
+      --terra: #B84A39;
+      --sand: #C9B5A0;
+      /* Derivados */
+      --terra-deep: #9C3C2D;
+      --ink-soft: #4E5154;
+      --ink-mute: #7A7C7E;
+      --line: rgba(34,36,38,0.14);
+      --line-strong: rgba(34,36,38,0.28);
+      --white: #FFFFFF;
+      --star: #FBBC04;
+
+      --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+      --sans: 'Figtree', system-ui, sans-serif;
+
+      --pad-x: clamp(1.25rem, 5vw, 5rem);
+      --max: 1280px;
+      --radius: 6px;
     }
 
-    /* ── DARK MODE ── */
-    body.dark {
-      --cream: #1C140D;
-      --cream-deep: #251B12;
-      --parchment: #2E2216;
-      --linen: #3A2C1C;
-      --espresso: #F1E4D0;
-      --espresso-soft: #CBB89E;
-      --espresso-mute: #A5907A;
-      --white: #241A11;
-      --black: #100B07;
-    }
-
-    body.dark nav {
-      background: rgba(28,20,13,0.90);
-      border-bottom-color: var(--linen);
-    }
-
-    body.dark .about { background: var(--cream-deep); }
-    body.dark .contact { background: var(--cream-deep); }
-    body.dark .hero-badge { background: rgba(28,20,13,0.95); }
-    body.dark .tab-btn.active { background: var(--gold); color: var(--black); }
-    body.dark .review-card { background: rgba(255,255,255,0.04); border-color: rgba(217,188,133,0.15); }
-    body.dark footer { background: #0A0704; }
-
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
     body {
-      font-family: 'Jost', sans-serif;
-      background: var(--cream);
-      color: var(--espresso);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      background: var(--paper);
+      color: var(--ink);
       overflow-x: hidden;
-      transition: background 0.4s ease, color 0.4s ease;
+      -webkit-font-smoothing: antialiased;
     }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad-x); }
+
+    /* ── BOTÕES ── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+      padding: 0.95rem 1.7rem;
+      border-radius: var(--radius);
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background .25s ease, color .25s ease, border-color .25s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--terra); color: var(--white); }
+    .btn-primary:hover { background: var(--terra-deep); }
+    .btn-outline { background: transparent; border-color: var(--ink); color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--paper); }
+    .btn-light { background: var(--paper); color: var(--ink); }
+    .btn-light:hover { background: var(--white); }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ── BARRA SUPERIOR ── */
+    .topbar {
+      background: var(--ink);
+      color: rgba(248,247,244,0.78);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+    .topbar .wrap {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 36px; gap: 1rem;
+    }
+    .topbar a { text-decoration: none; color: var(--paper); }
+    .topbar a:hover { color: var(--sand); }
+    .topbar-short { display: none; }
 
     /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(248,247,244,0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 1.4rem 4rem;
-      background: rgba(251,246,236,0.9);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--linen);
-      transition: all 0.3s ease;
+      height: 74px; gap: 2rem;
     }
-
     .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.65rem;
+      font-family: var(--serif);
+      font-size: 1.7rem;
       font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--espresso);
+      letter-spacing: 0.01em;
       text-decoration: none;
+      line-height: 1;
+      display: flex; flex-direction: column;
     }
-
-    body.dark .nav-logo { color: var(--espresso); }
-
-    .nav-links {
-      display: flex; gap: 2.5rem; list-style: none;
-    }
-
-    .nav-links a {
-      font-family: 'Jost', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
+    .nav-logo small {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--espresso-soft);
+      color: var(--ink-mute);
+      margin-top: 0.35rem;
+    }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.88rem;
       text-decoration: none;
-      transition: color 0.3s ease;
-      position: relative;
+      color: var(--ink-soft);
+      padding: 0.3rem 0;
+      border-bottom: 1px solid transparent;
+      transition: color .2s ease, border-color .2s ease;
     }
-
-    body.dark .nav-links a { color: var(--espresso-soft); }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0; bottom: -6px;
-      width: 0; height: 1px;
-      background: var(--gold);
-      transition: width 0.35s ease;
+    .nav-links a:hover { color: var(--ink); border-bottom-color: var(--terra); }
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .nav .btn { padding: 0.7rem 1.3rem; font-size: 0.86rem; }
+    .nav-toggle {
+      display: none;
+      width: 44px; height: 44px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: transparent;
+      cursor: pointer;
+      align-items: center; justify-content: center;
     }
-
-    .nav-links a:hover { color: var(--gold-deep); }
-    .nav-links a:hover::after { width: 100%; }
-    body.dark .nav-links a:hover { color: var(--gold-light); }
+    .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+      display: block; width: 18px; height: 1.5px; background: var(--ink);
+      position: relative; transition: transform .25s ease, background .25s ease;
+    }
+    .nav-toggle span::before, .nav-toggle span::after { content: ''; position: absolute; left: 0; }
+    .nav-toggle span::before { top: -6px; }
+    .nav-toggle span::after { top: 6px; }
+    .nav.open .nav-toggle span { background: transparent; }
+    .nav.open .nav-toggle span::before { transform: translateY(6px) rotate(45deg); }
+    .nav.open .nav-toggle span::after { transform: translateY(-6px) rotate(-45deg); }
 
     /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      position: relative;
-      display: flex;
+    .hero { padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(3rem, 5vw, 4.5rem); }
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2rem, 5vw, 5rem);
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-      isolation: isolate;
     }
-
-    .hero-left {
-      grid-column: unset;
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 9rem 2rem 6rem;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .hero-left::after { display: none; }
-
-    .hero-eyebrow {
-      font-size: 0.68rem;
-      letter-spacing: 0.32em;
+    .hero-meta {
+      display: flex; align-items: center; gap: 1rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--gold-light);
-      margin-bottom: 1.6rem;
-    }
-
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3rem, 6vw, 5.4rem);
-      font-weight: 500;
-      line-height: 1.12;
-      color: var(--white);
-      margin-bottom: 1.8rem;
-      text-shadow: 0 2px 24px rgba(0,0,0,0.25);
-    }
-
-    .hero-title em {
-      font-style: italic;
-      color: var(--gold-light);
-    }
-
-    .hero-desc {
-      font-size: 0.92rem;
-      line-height: 1.9;
-      color: rgba(251,246,236,0.85);
-      max-width: 400px;
-      margin: 0 auto 2.8rem;
-    }
-
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8rem;
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-deep) 100%);
-      border: 1px solid var(--gold-light);
-      color: var(--black);
-      padding: 1rem 2.6rem;
-      font-family: 'Jost', sans-serif;
-      font-weight: 500;
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: transform 0.4s cubic-bezier(.2,.8,.2,1), box-shadow 0.4s ease, background 0.4s ease;
-      width: fit-content;
-      box-shadow: 0 8px 24px rgba(138,106,52,0.28);
-    }
-
-    .hero-cta:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 32px rgba(138,106,52,0.42);
-    }
-
-    .hero-right {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .hero-right img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      filter: brightness(0.62) saturate(1.05);
-      transform: scale(1.02);
-    }
-
-    .hero-right-overlay {
-      position: absolute; inset: 0;
-      background:
-        linear-gradient(180deg, rgba(34,24,18,0.55) 0%, rgba(34,24,18,0.35) 45%, rgba(34,24,18,0.75) 100%);
-    }
-
-    .hero-badge {
-      position: absolute;
-      bottom: 2.5rem; left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
-      background: rgba(251,246,236,0.95);
-      backdrop-filter: blur(10px);
-      padding: 1.1rem 1.8rem;
-      border-top: 2px solid var(--gold);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-      text-align: center;
-    }
-
-    .hero-badge-stars {
-      color: var(--gold-deep);
-      font-size: 0.9rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .hero-badge p {
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--espresso-soft);
-    }
-
-    .hero-badge strong {
-      font-size: 1.4rem;
-      font-family: 'Playfair Display', serif;
-      color: var(--espresso);
-      display: block;
-      line-height: 1;
-      margin-bottom: 0.2rem;
-    }
-
-    /* ── SECTION COMMONS ── */
-    section { padding: 7rem 6rem; }
-
-    .section-label {
-      font-size: 0.65rem;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: var(--gold-deep);
-      margin-bottom: 1rem;
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      font-weight: 500;
-      line-height: 1.18;
-      color: var(--espresso);
-      margin-bottom: 1.5rem;
-    }
-
-    .section-title em { font-style: italic; color: var(--gold-deep); }
-    body.dark .section-title em { color: var(--gold-light); }
-
-    .divider {
-      width: 54px; height: 2px;
-      background: linear-gradient(90deg, var(--gold-deep), var(--gold-light));
+      color: var(--ink-mute);
       margin-bottom: 2rem;
     }
-
-    /* ── ABOUT ── */
-    .about {
-      background: var(--cream-deep);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: center;
-    }
-
-    .about-image-wrap {
-      position: relative;
-      max-width: 380px;
-      margin: 0 auto;
-    }
-
-    .about-image-wrap img {
-      width: 100%;
-      aspect-ratio: 3/4;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      border-radius: 6px;
-      border: 1px solid var(--gold);
-      outline: 6px solid var(--cream);
-      outline-offset: -6px;
-    }
-
-    .about-quote {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
-      font-style: italic;
-      font-weight: 400;
-      color: var(--gold-deep);
-      border-left: 2px solid var(--gold);
-      padding-left: 1.5rem;
-      margin: 2rem 0;
-      line-height: 1.6;
-    }
-
-    body.dark .about-quote { color: var(--gold-light); }
-
-    .about-text {
-      font-size: 0.9rem;
-      line-height: 2;
-      color: var(--espresso-soft);
-    }
-
-    /* ── PORTFOLIO ── */
-    .portfolio { background: var(--cream); }
-
-    .portfolio-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 4rem;
-    }
-
-    .tab-btns {
-      display: flex;
-      gap: 0;
-      border: 1px solid var(--linen);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .tab-btn {
-      background: none;
-      border: none;
-      padding: 0.75rem 1.9rem;
-      font-family: 'Jost', sans-serif;
-      font-size: 0.66rem;
+    .hero-meta::before { content: ''; width: 40px; height: 1px; background: var(--terra); }
+    .hero-title {
+      font-family: var(--serif);
       font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      cursor: pointer;
-      color: var(--espresso-mute);
-      transition: all 0.3s ease;
-      border-right: 1px solid var(--linen);
+      font-size: clamp(3.1rem, 7vw, 6.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.015em;
+      margin-bottom: 2rem;
     }
-
-    .tab-btn:last-child { border-right: none; }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold-deep));
-      color: var(--white);
+    .hero-title em { font-style: italic; color: var(--terra); font-weight: 400; }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 34rem;
+      margin-bottom: 2.4rem;
     }
-
-    /* Masonry portfolio */
-    .gallery {
-      display: none;
-      column-count: 3;
-      column-gap: 1.5rem;
-    }
-
-    .gallery.active { display: block; }
-
-    .gallery-item {
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      break-inside: avoid;
-      margin-bottom: 1.5rem;
-      border-radius: 10px;
-      box-shadow: 0 14px 34px rgba(59,42,30,0.14);
-    }
-
-    .gallery-item img {
-      width: 100%;
-      display: block;
-      transition: transform 0.6s cubic-bezier(.2,.8,.2,1);
-    }
-
-    .gallery-item:hover img { transform: scale(1.06); }
-
-    .gallery-item-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(34,24,18,0.72) 0%, transparent 55%);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      display: flex;
-      align-items: flex-end;
-      padding: 1.5rem;
-    }
-
-    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
-
-    .gallery-item-overlay span {
-      color: var(--white);
-      font-size: 0.66rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-    }
-
-    /* ── REVIEWS ── */
-    .reviews {
-      background: linear-gradient(160deg, var(--espresso) 0%, #2C1D13 100%);
-      color: var(--cream);
-    }
-
-    .reviews .section-label { color: var(--gold-light); }
-    .reviews .section-title { color: var(--cream); }
-    .reviews .divider { background: linear-gradient(90deg, var(--gold-deep), var(--gold-light)); }
-    .reviews-score .score-info p { color: var(--espresso-mute); }
-
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-
-    .review-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(217,188,133,0.18);
-      border-radius: 10px;
-      padding: 2.2rem;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
-      transition: transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
-    }
-
-    .review-card:hover {
-      background: rgba(255,255,255,0.07);
-      transform: translateY(-6px);
-      box-shadow: 0 24px 48px rgba(0,0,0,0.32);
-    }
-
-    .review-stars {
-      color: var(--gold-light);
+    .hero-ctas { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2.8rem; }
+    .hero-proof {
+      display: flex; align-items: center; gap: 0.9rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--line);
       font-size: 0.9rem;
-      margin-bottom: 1rem;
-      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      text-decoration: none;
+      width: fit-content;
     }
+    .hero-proof strong { color: var(--ink); font-weight: 600; }
+    .hero-proof:hover .hero-proof-link { color: var(--terra); }
+    .hero-proof-link { text-decoration: underline; text-underline-offset: 3px; }
 
-    .review-text {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.08rem;
-      font-style: italic;
-      font-weight: 400;
-      line-height: 1.7;
-      color: var(--cream-deep);
-      margin-bottom: 1.5rem;
+    .hero-figure { position: relative; margin: 0; }
+    .hero-figure .frame {
+      aspect-ratio: 4 / 5;
+      max-height: 600px;
+      width: 100%;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--stone);
     }
-
-    .review-author {
-      font-size: 0.64rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gold-light);
+    .hero-figure img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .hero-figure figcaption {
+      display: flex; justify-content: space-between;
+      margin-top: 0.8rem;
+      font-size: 0.78rem;
+      color: var(--ink-mute);
     }
+    .hero-figure figcaption em { font-family: var(--serif); font-size: 1rem; color: var(--ink-soft); }
 
-    .reviews-score {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      margin-bottom: 3rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(217,188,133,0.18);
-    }
-
-    .score-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 5rem;
-      font-weight: 500;
-      color: var(--gold-light);
+    /* Stars (aceita decimais via --r) */
+    .stars {
+      --r: 5;
+      display: inline-block;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
       line-height: 1;
+      background: linear-gradient(90deg, var(--star) calc(var(--r) / 5 * 100%), #D8D4CC 0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .g-logo { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* ── ESPECIALIDADES ── */
+    .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .strip ul {
+      list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.6rem 1.5rem;
+      padding: 1.4rem 0;
+    }
+    .strip li {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+      color: var(--ink-soft);
+      display: flex; align-items: center; gap: 1.5rem;
+    }
+    .strip li + li::before {
+      content: ''; width: 5px; height: 5px; background: var(--terra);
+      transform: rotate(45deg); display: inline-block;
     }
 
-    .score-info p {
-      font-size: 0.72rem;
-      color: var(--espresso-mute);
-      letter-spacing: 0.1em;
-    }
-
-    .score-stars { font-size: 1.25rem; color: var(--gold-light); }
-
-    /* ── CONTACT ── */
-    .contact {
-      background: var(--cream-deep);
+    /* ── SECÇÕES ── */
+    section { padding: clamp(4.5rem, 9vw, 8rem) 0; }
+    .sec-head {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
+      grid-template-columns: 180px 1fr;
+      gap: 2rem;
+      align-items: baseline;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--ink);
+    }
+    .sec-kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .sec-kicker b { color: var(--terra); font-weight: 600; margin-right: 0.6rem; }
+    .sec-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+    .sec-title em { font-style: italic; font-weight: 400; color: var(--terra); }
+
+    /* ── SOBRE ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: clamp(2.5rem, 6vw, 6rem);
       align-items: start;
     }
+    .about-figure { margin: 0; position: sticky; top: 110px; }
+    .about-figure .frame { aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius); background: var(--stone); }
+    .about-figure img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .about-figure figcaption { margin-top: 0.8rem; font-size: 0.8rem; color: var(--ink-mute); }
 
-    .contact-info-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1.2rem;
-      margin-bottom: 2.2rem;
+    .about-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 2.5rem;
+      position: relative;
+      padding-left: 2.6rem;
     }
-
-    .contact-icon {
-      width: 40px; height: 40px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--gold-deep);
-      font-size: 1rem;
-      flex-shrink: 0;
-      background: var(--cream);
+    .about-quote::before {
+      content: '“';
+      position: absolute; left: 0; top: -0.6rem;
+      font-size: 4.4rem; line-height: 1;
+      color: var(--terra); font-style: normal;
     }
-
-    .contact-label {
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--espresso-mute);
-      margin-bottom: 0.3rem;
+    .about-text p { color: var(--ink-soft); margin-bottom: 1.2rem; max-width: 38rem; }
+    .about-text p:first-child::first-letter {
+      font-family: var(--serif);
+      float: left;
+      font-size: 4.2rem;
+      line-height: 0.82;
+      padding: 0.35rem 0.6rem 0 0;
+      color: var(--terra);
     }
-
-    .contact-value {
-      font-size: 0.9rem;
-      color: var(--espresso);
-      font-family: 'Playfair Display', serif;
-      font-size: 1.12rem;
+    .specialties {
+      margin-top: 2.8rem;
+      border-top: 1px solid var(--line);
     }
+    .specialties div {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .specialties dt { font-size: 0.8rem; color: var(--terra); font-weight: 600; }
+    .specialties dd { font-family: var(--serif); font-size: 1.45rem; line-height: 1.2; }
+    .specialties dd span { display: block; font-family: var(--sans); font-size: 0.88rem; color: var(--ink-mute); margin-top: 0.2rem; }
 
-    .contact-map {
-      width: 100%;
-      height: 380px;
-      border: none;
+    /* ── PORTFÓLIO ── */
+    .portfolio { background: var(--stone); }
+    .portfolio .sec-head { grid-template-columns: 180px 1fr auto; }
+    .tabs { display: flex; gap: 1.8rem; align-self: end; }
+    .tab {
+      background: none; border: none; cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--ink-mute);
+      padding: 0.3rem 0;
+      border-bottom: 1px solid transparent;
+      transition: color .2s ease, border-color .2s ease;
+    }
+    .tab sup { font-size: 0.66rem; margin-left: 0.15rem; }
+    .tab:hover { color: var(--ink); }
+    .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--terra); }
+
+    .gallery { column-count: 3; column-gap: 1.6rem; }
+    .gallery[hidden] { display: none; }
+    .shot {
+      break-inside: avoid;
+      margin: 0 0 2rem;
+      cursor: zoom-in;
+    }
+    .shot .frame { overflow: hidden; border-radius: var(--radius); background: var(--sand); }
+    .shot img { width: 100%; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .shot:hover img { transform: scale(1.035); }
+    .shot figcaption {
+      display: flex; gap: 0.8rem; align-items: baseline;
+      margin-top: 0.7rem;
+      font-size: 0.86rem; color: var(--ink-soft);
+    }
+    .shot figcaption b { font-weight: 600; font-size: 0.74rem; color: var(--terra); }
+
+    /* ── AVALIAÇÕES ── */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+    .g-summary {
+      background: var(--white);
+      border: 1px solid var(--line);
       border-radius: 10px;
-      filter: sepia(12%) saturate(85%);
-      box-shadow: 0 18px 40px rgba(59,42,30,0.18);
+      padding: 2rem;
+      position: sticky; top: 110px;
     }
+    .g-summary-head {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.9rem; color: var(--ink-soft);
+      padding-bottom: 1.2rem; margin-bottom: 1.4rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .g-summary-head strong { color: var(--ink); font-weight: 600; }
+    .g-score { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.4rem; }
+    .g-score-num { font-family: var(--sans); font-size: 3.4rem; font-weight: 500; line-height: 1; letter-spacing: -0.02em; }
+    .g-score .stars { font-size: 1.35rem; }
+    .g-count { font-size: 0.88rem; color: var(--ink-mute); margin-bottom: 1.6rem; }
+    .g-bars { margin-bottom: 1.8rem; }
+    .g-summary .btn { width: 100%; margin-bottom: 0.6rem; }
+    .g-note { font-size: 0.76rem; color: var(--ink-mute); line-height: 1.5; margin-top: 0.8rem; }
+
+    .review-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .review {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.6rem;
+      display: flex; flex-direction: column;
+    }
+    .review:first-child { grid-column: 1 / -1; }
+    .review:first-child .review-text { font-size: 1.65rem; }
+    .review-top { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-weight: 600; font-size: 1rem; color: var(--white);
+      flex-shrink: 0;
+    }
+    .review-who { flex: 1; min-width: 0; }
+    .review-name { font-size: 0.94rem; font-weight: 600; line-height: 1.3; }
+    .review-sub { font-size: 0.78rem; color: var(--ink-mute); }
+    .review .stars { font-size: 0.95rem; margin-bottom: 0.8rem; }
+    .review-text {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: var(--ink);
+      flex: 1;
+    }
+    .review-foot {
+      display: flex; align-items: center; gap: 0.45rem;
+      margin-top: 1.3rem; padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.76rem; color: var(--ink-mute);
+    }
+    .review-foot .g-logo { width: 14px; height: 14px; }
+
+    /* ── CONTACTO ── */
+    .contact {
+      position: relative;
+      padding: 0;
+      color: var(--paper);
+      background: var(--ink);
+      isolation: isolate;
+    }
+    .contact-bg {
+      position: absolute; inset: 0; z-index: -2;
+      background: url('images/salao.jpeg') center / cover no-repeat;
+    }
+    .contact::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(34,36,38,0.94) 0%, rgba(34,36,38,0.86) 38%, rgba(34,36,38,0.35) 72%, rgba(34,36,38,0.15) 100%),
+        linear-gradient(0deg, rgba(34,36,38,0.55) 0%, rgba(34,36,38,0) 40%);
+    }
+    .contact .wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      min-height: 700px;
+      padding-top: clamp(4.5rem, 8vw, 7rem);
+      padding-bottom: clamp(3rem, 6vw, 5rem);
+    }
+    .contact .sec-head { border-top-color: rgba(248,247,244,0.5); grid-template-columns: 1fr; gap: 1rem; }
+    .contact .sec-kicker { color: rgba(248,247,244,0.65); }
+    .contact .sec-kicker b { color: var(--sand); }
+    .contact .sec-title em { color: var(--sand); }
+    .contact-info { max-width: 480px; }
+    .info-list { list-style: none; margin-bottom: 2.4rem; }
+    .info-list li {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 1rem;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid rgba(248,247,244,0.16);
+    }
+    .info-label { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(248,247,244,0.6); padding-top: 0.3rem; }
+    .info-value { font-family: var(--serif); font-size: 1.4rem; line-height: 1.3; }
+    .info-value a { text-decoration: none; border-bottom: 1px solid rgba(248,247,244,0.35); }
+    .info-value a:hover { border-bottom-color: var(--sand); }
+    .info-value small { display: block; font-family: var(--sans); font-size: 0.82rem; color: rgba(248,247,244,0.6); }
+    .contact-ctas { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn-ghost-light { border-color: rgba(248,247,244,0.55); color: var(--paper); background: transparent; }
+    .btn-ghost-light:hover { background: var(--paper); color: var(--ink); }
+
+    .map-col { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; }
+    .map-card { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+    .map-circle {
+      position: relative;
+      width: 250px; height: 250px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 6px solid var(--paper);
+      box-shadow: 0 0 0 1px rgba(34,36,38,0.2), 0 24px 50px rgba(0,0,0,0.38);
+      background: var(--stone);
+      display: block;
+    }
+    .map-circle iframe {
+      position: absolute;
+      width: 180%; height: 180%;
+      left: -40%; top: -40%;
+      border: 0;
+      pointer-events: none;
+      filter: saturate(0.75) contrast(1.02);
+    }
+    .map-circle::after {
+      content: ''; position: absolute; inset: 0; border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(34,36,38,0.12);
+      transition: background .25s ease;
+    }
+    .map-circle:hover::after { background: rgba(184,74,57,0.08); }
+    .map-label {
+      font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(248,247,244,0.75);
+    }
+    .map-card .btn { min-width: 250px; }
 
     /* ── FOOTER ── */
-    footer {
-      background: var(--black);
-      color: var(--espresso-mute);
-      text-align: center;
-      padding: 3rem;
-      font-size: 0.66rem;
-      letter-spacing: 0.12em;
+    footer { background: var(--ink); color: rgba(248,247,244,0.7); padding: 4.5rem 0 2rem; border-top: 1px solid rgba(248,247,244,0.1); }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(248,247,244,0.14);
     }
-
-    .footer-socials {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      margin-bottom: 1.2rem;
+    .footer-brand { font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: var(--paper); margin-bottom: 0.7rem; }
+    .footer-brand em { color: var(--sand); }
+    .footer-h { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sand); margin-bottom: 0.9rem; }
+    footer p, footer li { font-size: 0.92rem; line-height: 1.8; }
+    footer ul { list-style: none; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--paper); }
+    .socials { display: flex; gap: 0.6rem; }
+    .socials a {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(248,247,244,0.25);
+      display: grid; place-items: center;
+      transition: border-color .2s ease, color .2s ease;
     }
+    .socials a:hover { border-color: var(--sand); color: var(--sand); }
+    .socials svg { width: 16px; height: 16px; fill: currentColor; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1.6rem; font-size: 0.8rem; color: rgba(248,247,244,0.5); }
 
-    .footer-social-link {
-      width: 38px; height: 38px;
-      border: 1px solid rgba(217,188,133,0.25);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--espresso-mute);
+    /* ── MODAL DE MARCAÇÃO ── */
+    .modal {
+      position: fixed; inset: 0; z-index: 300;
+      display: none; align-items: center; justify-content: center;
+      background: rgba(34,36,38,0.6);
+      padding: 1.2rem;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--paper);
+      width: 100%; max-width: 460px;
+      border-radius: 10px;
+      padding: 2.4rem 2rem 2rem;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    }
+    .modal-close {
+      position: absolute; top: 0.8rem; right: 0.8rem;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: none; border: none; cursor: pointer;
+      font-size: 1.5rem; line-height: 1; color: var(--ink-mute);
+    }
+    .modal-close:hover { background: var(--stone); color: var(--ink); }
+    .modal-box h3 { font-family: var(--serif); font-weight: 500; font-size: 2.2rem; line-height: 1; margin-bottom: 0.5rem; }
+    .modal-box h3 em { color: var(--terra); }
+    .modal-sub { font-size: 0.92rem; color: var(--ink-mute); margin-bottom: 1.6rem; }
+    .modal-opt {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.1rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       text-decoration: none;
-      transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      margin-bottom: 0.7rem;
+      transition: border-color .2s ease;
     }
-
-    .footer-social-link:hover {
-      border-color: var(--gold-light);
-      color: var(--gold-light);
-      transform: translateY(-2px);
-    }
-
-    .footer-social-link svg {
-      width: 16px; height: 16px;
-      fill: currentColor;
-    }
-
-    footer .footer-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      font-weight: 500;
-      color: var(--cream);
-      display: block;
-      margin-bottom: 0.5rem;
-    }
+    .modal-opt:hover { border-color: var(--terra); }
+    .modal-opt-icon { width: 42px; height: 42px; border-radius: var(--radius); background: var(--stone); display: grid; place-items: center; flex-shrink: 0; }
+    .modal-opt-icon svg { width: 20px; height: 20px; stroke: var(--ink); fill: none; stroke-width: 1.6; }
+    .modal-opt small { display: block; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mute); }
+    .modal-opt strong { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; }
+    .modal-opt .arrow { margin-left: auto; color: var(--ink-mute); }
+    .modal-hours { margin-top: 1.2rem; font-size: 0.84rem; color: var(--ink-mute); text-align: center; }
 
     /* ── LIGHTBOX ── */
     .lightbox {
-      display: none;
-      position: fixed; inset: 0; z-index: 999;
-      background: rgba(20,14,9,0.94);
-      align-items: center;
-      justify-content: center;
+      position: fixed; inset: 0; z-index: 400;
+      display: none; align-items: center; justify-content: center;
+      background: rgba(34,36,38,0.95);
+      padding: 4rem 1rem 1rem;
     }
-
     .lightbox.open { display: flex; }
-
-    .lightbox img {
-      max-width: 90vw;
-      max-height: 90vh;
-      object-fit: contain;
-      border-radius: 6px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-    }
-
+    .lightbox img { max-width: 100%; max-height: 86vh; object-fit: contain; border-radius: 4px; }
     .lightbox-close {
-      position: absolute;
-      top: 2rem; right: 2.5rem;
-      color: var(--gold-light);
-      font-size: 2rem;
-      cursor: pointer;
-      background: none;
-      border: none;
-      line-height: 1;
-      transition: transform 0.3s ease;
-    }
-    .lightbox-close:hover { transform: rotate(90deg); }
-
-    /* ── ANIMATIONS ── */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      position: absolute; top: 1rem; right: 1rem;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: none; border: 1px solid rgba(248,247,244,0.4);
+      color: var(--paper); font-size: 1.5rem; cursor: pointer;
     }
 
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
+    /* ── ANIMAÇÃO SUBTIL ── */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .shot img { transition: none; }
     }
 
-    /* ── THEME TOGGLE ── */
-    .theme-toggle {
-      background: none;
-      border: 1px solid var(--linen);
-      color: var(--espresso-soft);
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1rem;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.3s ease;
-      flex-shrink: 0;
-    }
-    .theme-toggle:hover { border-color: var(--gold); color: var(--gold-deep); }
+    :focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; }
 
-    /* ── APPOINTMENT BANNER ── */
-    .appt-banner {
-      background: linear-gradient(120deg, var(--espresso) 0%, #2C1D13 100%);
-      color: var(--cream);
-      text-align: center;
-      padding: 1.1rem 2rem;
-      font-size: 0.74rem;
-      letter-spacing: 0.12em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-    .appt-banner span { color: var(--espresso-mute); }
-    .appt-btn {
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-deep) 100%);
-      color: var(--black);
-      border: none;
-      padding: 0.6rem 1.6rem;
-      font-family: 'Jost', sans-serif;
-      font-size: 0.64rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease;
-      display: inline-block;
-      box-shadow: 0 6px 18px rgba(138,106,52,0.3);
-    }
-    .appt-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(138,106,52,0.45); }
-
-    /* ── APPOINTMENT MODAL ── */
-    .modal-overlay {
-      display: none;
-      position: fixed; inset: 0; z-index: 200;
-      background: rgba(20,14,9,0.72);
-      backdrop-filter: blur(4px);
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal {
-      background: var(--white);
-      padding: 3rem;
-      max-width: 500px;
-      width: 90%;
-      position: relative;
-      border-radius: 8px;
-      border-top: 3px solid var(--gold);
-      box-shadow: 0 30px 70px rgba(0,0,0,0.35);
-    }
-    .modal-close {
-      position: absolute; top: 1rem; right: 1.2rem;
-      background: none; border: none;
-      font-size: 1.4rem; cursor: pointer; color: var(--espresso-mute);
-      transition: transform 0.3s ease;
-    }
-    .modal-close:hover { transform: rotate(90deg); }
-    .modal h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.8rem; font-weight: 500;
-      color: var(--espresso); margin-bottom: 0.4rem;
-    }
-    .modal p.modal-sub {
-      font-size: 0.74rem; color: var(--espresso-mute);
-      letter-spacing: 0.08em; margin-bottom: 2rem;
-    }
-    .modal-options { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
-    .modal-option {
-      display: flex; align-items: center; gap: 1.2rem;
-      padding: 1.1rem 1.4rem;
-      border: 1px solid var(--linen);
-      border-radius: 6px;
-      text-decoration: none; color: var(--espresso);
-      transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
-    }
-    .modal-option:hover { border-color: var(--gold); background: var(--cream-deep); transform: translateX(3px); }
-    .modal-option-icon { font-size: 1.3rem; }
-    .modal-option-label {
-      font-size: 0.64rem; letter-spacing: 0.15em;
-      text-transform: uppercase; color: var(--espresso-mute);
-      display: block; margin-bottom: 0.2rem;
-    }
-    .modal-option-value { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
-    .modal-note { font-size: 0.66rem; color: var(--espresso-mute); text-align: center; letter-spacing: 0.08em; }
-
-    /* ── MOBILE MENU ── */
-    .nav-hamburger {
-      display: none;
-      background: none;
-      border: 1px solid var(--linen);
-      color: var(--espresso);
-      width: 36px; height: 36px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 1.1rem;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.3s ease;
-    }
-    body.dark .nav-hamburger { color: var(--espresso); }
-    .nav-hamburger:hover { border-color: var(--gold); }
-
-    /* ── MOBILE ── */
-    @media (max-width: 900px) {
-      nav { padding: 1.2rem 1.5rem; }
-      .nav-hamburger { display: flex; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%; left: 0; right: 0;
-        background: rgba(251,246,236,0.97);
-        backdrop-filter: blur(12px);
-        flex-direction: column;
-        gap: 0;
-        border-top: 1px solid var(--linen);
-        padding: 1rem 0;
-      }
-      body.dark .nav-links {
-        background: rgba(28,20,13,0.97);
-      }
-      .nav-links.open { display: flex; }
-      .nav-links li { width: 100%; }
-      .nav-links a {
-        display: block;
-        padding: 0.9rem 1.5rem;
-        font-size: 0.74rem;
-        border-bottom: 1px solid var(--linen);
-      }
-      .nav-links li:last-child a { border-bottom: none; }
-      .hero-left { padding: 7rem 1.6rem 4rem; }
-      .hero-right { position: absolute; }
-      .hero { min-height: 100svh; }
-      section { padding: 5rem 1.5rem; }
-      .about, .contact { grid-template-columns: 1fr; gap: 3rem; }
-      .gallery { column-count: 2; column-gap: 1rem; }
+    /* ── TABLET ── */
+    @media (max-width: 1024px) {
+      .nav-links { gap: 1.6rem; }
       .reviews-grid { grid-template-columns: 1fr; }
-      .portfolio-header { flex-direction: column; align-items: flex-start; gap: 2rem; }
+      .g-summary { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; align-items: center; }
+      .g-summary-head { grid-column: 1 / -1; }
+      .g-summary .g-actions { grid-row: 2 / 5; grid-column: 2; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
     }
 
-    @media (max-width: 520px) {
+    /* ── TELEMÓVEL ── */
+    @media (max-width: 860px) {
+      .topbar-long { display: none; }
+      .topbar-short { display: inline; }
+      .nav .wrap { height: 64px; }
+      .nav-logo { font-size: 1.45rem; }
+      .nav-toggle { display: inline-flex; }
+      .nav .btn-book { display: none; }
+      .nav-links {
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        padding: 0.5rem var(--pad-x) 1.4rem;
+        display: none;
+      }
+      .nav.open .nav-links { display: flex; }
+      .nav-links a {
+        display: block; padding: 1rem 0;
+        font-family: var(--serif); font-size: 1.6rem; color: var(--ink);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-links li.mobile-only { display: block; padding-top: 1.2rem; }
+      .nav-links li.mobile-only .btn { width: 100%; font-family: var(--sans); font-size: 0.95rem; border: none; padding: 1rem; color: var(--white); }
+
+      .hero .wrap { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-figure { order: -1; }
+      .hero-figure .frame { aspect-ratio: 4 / 3; max-height: none; }
+      .hero-meta { margin-bottom: 1.2rem; font-size: 0.7rem; }
+      .hero-title { margin-bottom: 1.3rem; }
+      .hero-desc { font-size: 1rem; margin-bottom: 1.8rem; }
+      .hero-ctas { margin-bottom: 2rem; }
+      .hero-ctas .btn { flex: 1; }
+
+      .strip ul { justify-content: flex-start; gap: 0.3rem 1rem; padding: 1.1rem 0; }
+      .strip li { gap: 1rem; font-size: 1.1rem; }
+
+      .sec-head, .portfolio .sec-head { grid-template-columns: 1fr; gap: 0.9rem; }
+      .tabs { margin-top: 0.6rem; }
+
+      .about-grid { grid-template-columns: 1fr; }
+      .about-figure { position: static; max-width: 440px; }
+
+      .gallery { column-count: 2; column-gap: 1rem; }
+      .shot { margin-bottom: 1.3rem; }
+
+      .review-list { grid-template-columns: 1fr; }
+      .review:first-child .review-text { font-size: 1.45rem; }
+      .g-summary { display: block; }
+
+      .contact .wrap { grid-template-columns: 1fr; min-height: 0; gap: 2.8rem; }
+      .contact::before {
+        background: linear-gradient(180deg, rgba(34,36,38,0.55) 0%, rgba(34,36,38,0.88) 30%, rgba(34,36,38,0.96) 60%);
+      }
+      .contact-bg { background-position: 70% top; background-size: auto 60%; background-color: var(--ink); }
+      .contact .wrap { padding-top: 13rem; }
+      .map-col { align-items: center; }
+      .map-card { width: 100%; }
+      .map-card .btn { width: 100%; min-width: 0; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    @media (min-width: 861px) { .mobile-only { display: none; } }
+
+    @media (max-width: 480px) {
       .gallery { column-count: 1; }
+      .info-list li { grid-template-columns: 1fr; gap: 0.2rem; }
+      .info-label { padding-top: 0; }
+      .contact-ctas .btn { flex: 1; }
+      .map-circle { width: 220px; height: 220px; }
+      .modal-box { padding: 2.2rem 1.3rem 1.5rem; }
     }
-
   </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- ÍCONE GOOGLE (reutilizado) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g" viewBox="0 0 48 48">
+    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+  </symbol>
+</svg>
+
+<!-- BARRA SUPERIOR -->
+<div class="topbar">
+  <div class="wrap">
+    <span class="topbar-long">Atendimento exclusivamente por marcação &nbsp;·&nbsp; Ter–Sex 9h–19h &nbsp;·&nbsp; Sáb 9h–17h</span>
+    <span class="topbar-short">Só por marcação · Ter–Sáb</span>
+    <a href="tel:+351913869754">913 869 754</a>
+  </div>
+</div>
 
 <!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo">Soraia Santos</a>
-  <ul class="nav-links" id="nav-links">
-    <li><a href="#sobre" onclick="closeNav()">Sobre</a></li>
-    <li><a href="#portfolio" onclick="closeNav()">Portfólio</a></li>
-    <li><a href="#avaliacoes" onclick="closeNav()">Avaliações</a></li>
-    <li><a href="#contacto" onclick="closeNav()">Contacto</a></li>
-  </ul>
-  <div style="display:flex;align-items:center;gap:0.6rem;">
-    <button class="theme-toggle" onclick="toggleTheme()" title="Mudar tema" id="theme-btn">🌙</button>
-    <button class="nav-hamburger" id="hamburger-btn" onclick="toggleNav()" title="Menu" aria-label="Menu">☰</button>
-  </div>
-</nav>
-
-<!-- APPOINTMENT BANNER -->
-<div class="appt-banner" style="margin-top:72px;">
-  <span>✂ Atendimento exclusivamente por marcação &nbsp;·&nbsp; Ter–Sex: 9h–19h &nbsp;·&nbsp; Sáb: 9h–17h</span>
-  <button class="appt-btn" onclick="openModal()">Marcar Agora</button>
-</div>
-
-<!-- APPOINTMENT MODAL -->
-<div class="modal-overlay" id="appt-modal" onclick="closeModal(event)">
-  <div class="modal">
-    <button class="modal-close" onclick="document.getElementById('appt-modal').classList.remove('open')">×</button>
-    <h3>Fazer Marcação</h3>
-    <p class="modal-sub">Escolha como prefere contactar</p>
-    <div class="modal-options">
-      <a href="tel:913869754" class="modal-option">
-        <span class="modal-option-icon">📞</span>
-        <div>
-          <span class="modal-option-label">Telefonar</span>
-          <span class="modal-option-value">913 869 754</span>
-        </div>
-      </a>
-      <a href="https://wa.me/351913869754?text=Olá%20Soraia%2C%20gostaria%20de%20fazer%20uma%20marcação." target="_blank" class="modal-option">
-        <span class="modal-option-icon">💬</span>
-        <div>
-          <span class="modal-option-label">WhatsApp</span>
-          <span class="modal-option-value">Enviar mensagem</span>
-        </div>
-      </a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#topo" class="nav-logo">Soraia Santos<small>Cabeleireiro · Braga</small></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li class="mobile-only"><button class="btn btn-primary" data-open-modal>Marcar agora</button></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn btn-primary btn-book" data-open-modal>Marcar agora</button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
     </div>
-    <p class="modal-note">⏰ Ter – Sex: 9h–19h &nbsp;·&nbsp; Sáb: 9h–17h</p>
   </div>
-</div>
+</header>
+
+<main id="topo">
 
 <!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-left">
-    <p class="hero-eyebrow">Cabeleireiro · Braga</p>
-    <h1 class="hero-title">Arte em<br>cada <em>fio</em><br>de cabelo</h1>
-    <p class="hero-desc">
-      Um espaço pensado para si, onde cada detalhe é tratado com dedicação, técnica e paixão pelo que fazemos.
-    </p>
-    <a href="#portfolio" class="hero-cta">Ver Portfólio →</a>
-  </div>
-  <div class="hero-right">
-    <img src="images/Casamento3.png" alt="Penteado de noiva" />
-    <div class="hero-right-overlay"></div>
-    <div class="hero-badge">
-      <strong>4,6</strong>
-      <div class="hero-badge-stars">★★★★½</div>
-      <p>31 avaliações Google</p>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="hero-meta">Salão de autor · Ferreiros, Braga</p>
+      <h1 class="hero-title">Arte em cada <em>fio</em> de cabelo.</h1>
+      <p class="hero-desc">Um espaço pensado para si, onde cada detalhe é tratado com dedicação, técnica e paixão pelo que fazemos.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" data-open-modal>Marcar agora</button>
+        <a href="#portfolio" class="btn btn-outline">Ver portfólio</a>
+      </div>
+      <a class="hero-proof" href="#avaliacoes">
+        <svg class="g-logo"><use href="#g"/></svg>
+        <span><strong>4,6</strong> <span class="stars" style="--r:4.6" aria-label="4,6 em 5 estrelas">★★★★★</span> &nbsp;·&nbsp; <span class="hero-proof-link">31 avaliações no Google</span></span>
+      </a>
     </div>
+    <figure class="hero-figure">
+      <div class="frame"><img src="images/Casamento3.png" alt="Coque romântico de noiva feito pela Soraia Santos" fetchpriority="high"></div>
+      <figcaption><em>Coque romântico</em><span>Noivas &amp; cerimónias</span></figcaption>
+    </figure>
   </div>
 </section>
+
+<!-- ESPECIALIDADES -->
+<div class="strip">
+  <div class="wrap">
+    <ul>
+      <li>Colorações</li>
+      <li>Penteados de cerimónia</li>
+      <li>Noivas</li>
+      <li>Tratamentos de reconstrução</li>
+    </ul>
+  </div>
+</div>
 
 <!-- SOBRE -->
-<section class="about fade-up" id="sobre">
-  <div class="about-image-wrap">
-    <img src="images/Soraia.png" alt="Soraia Santos" />
-  </div>
-  <div class="about-content">
-    <p class="section-label">Sobre a Cabeleireira</p>
-    <h2 class="section-title">Olá, sou a <em>Soraia Santos</em></h2>
-    <div class="divider"></div>
-    <blockquote class="about-quote">
-      "Cada cliente merece sentir-se especial — não apenas no dia, mas sempre que sai daqui."
-    </blockquote>
-    <p class="about-text">
-      Com anos de experiência no mundo da beleza e um olhar apurado para as tendências, a Soraia Santos é mais do que cabeleireira — é uma artista que transforma o cabelo numa extensão da personalidade de cada pessoa.<br><br>
-      Especializada em colorações, penteados de cerimónia e tratamentos de reconstrução, o seu trabalho distingue-se pelo cuidado com os detalhes, pela qualidade dos produtos utilizados e pela relação de confiança que cria com cada cliente.<br><br>
-      No seu salão em Ferreiros, Braga, encontrará um ambiente acolhedor e profissional, onde o tempo passado na cadeira é uma experiência de bem-estar genuíno.
-    </p>
+<section id="sobre">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-kicker"><b>01</b>Sobre</p>
+      <h2 class="sec-title">Olá, sou a <em>Soraia.</em></h2>
+    </div>
+    <div class="about-grid">
+      <figure class="about-figure reveal">
+        <div class="frame"><img src="images/Soraia.png" alt="Soraia Santos, cabeleireira" loading="lazy"></div>
+        <figcaption>Soraia Santos — no salão, em Ferreiros</figcaption>
+      </figure>
+      <div class="reveal">
+        <blockquote class="about-quote">Cada cliente merece sentir-se especial — não apenas no dia, mas sempre que sai daqui.</blockquote>
+        <div class="about-text">
+          <p>Com anos de experiência no mundo da beleza e um olhar apurado para as tendências, a Soraia Santos é mais do que cabeleireira — é uma artista que transforma o cabelo numa extensão da personalidade de cada pessoa.</p>
+          <p>O seu trabalho distingue-se pelo cuidado com os detalhes, pela qualidade dos produtos utilizados e pela relação de confiança que cria com cada cliente.</p>
+          <p>No salão em Ferreiros, Braga, encontrará um ambiente acolhedor e profissional, onde o tempo passado na cadeira é uma experiência de bem-estar genuíno.</p>
+        </div>
+        <dl class="specialties">
+          <div><dt>i.</dt><dd>Colorações<span>Mechas, loiros e tons personalizados</span></dd></div>
+          <div><dt>ii.</dt><dd>Penteados de cerimónia<span>Noivas, convidadas e eventos</span></dd></div>
+          <div><dt>iii.</dt><dd>Tratamentos de reconstrução<span>Recuperar a força e o brilho do cabelo</span></dd></div>
+        </dl>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- PORTFOLIO -->
-<section class="portfolio fade-up" id="portfolio">
-  <div class="portfolio-header">
-    <div>
-      <p class="section-label">Trabalhos</p>
-      <h2 class="section-title">O nosso <em>portfólio</em></h2>
-      <div class="divider"></div>
+<!-- PORTFÓLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-kicker"><b>02</b>Portfólio</p>
+      <h2 class="sec-title">Trabalhos <em>recentes</em></h2>
+      <div class="tabs" role="tablist" aria-label="Categorias do portfólio">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="tab-cabelo" data-tab="cabelo">Penteados<sup>06</sup></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tab-casamento" data-tab="casamento">Casamentos<sup>03</sup></button>
+      </div>
     </div>
-    <div class="tab-btns">
-      <button class="tab-btn active" onclick="switchTab('cabelo')">Penteados</button>
-      <button class="tab-btn" onclick="switchTab('casamento')">Casamentos</button>
-    </div>
-  </div>
 
-  <div class="gallery active" id="tab-cabelo">
-    <div class="gallery-item" onclick="openLightbox('images/cabelo1.png')">
-      <img src="images/cabelo1.png" alt="Penteado 1" />
-      <div class="gallery-item-overlay"><span>Coloração &amp; Ondas</span></div>
+    <div class="gallery" id="tab-cabelo" role="tabpanel">
+      <figure class="shot" data-src="images/cabelo1.png"><div class="frame"><img src="images/cabelo1.png" alt="Coloração e ondas" loading="lazy"></div><figcaption><b>01</b>Coloração &amp; ondas</figcaption></figure>
+      <figure class="shot" data-src="images/Cabelo2.png"><div class="frame"><img src="images/Cabelo2.png" alt="Liso com meio-rabo" loading="lazy"></div><figcaption><b>02</b>Liso &amp; meio-rabo</figcaption></figure>
+      <figure class="shot" data-src="images/Cabelo3.png"><div class="frame"><img src="images/Cabelo3.png" alt="Coloração com mechas" loading="lazy"></div><figcaption><b>03</b>Coloração com mechas</figcaption></figure>
+      <figure class="shot" data-src="images/Cabelo4.png"><div class="frame"><img src="images/Cabelo4.png" alt="Loiro e caracóis" loading="lazy"></div><figcaption><b>04</b>Loiro &amp; caracóis</figcaption></figure>
+      <figure class="shot" data-src="images/Cabelo5.png"><div class="frame"><img src="images/Cabelo5.png" alt="Ondas naturais" loading="lazy"></div><figcaption><b>05</b>Ondas naturais</figcaption></figure>
+      <figure class="shot" data-src="images/Cabelo6.png"><div class="frame"><img src="images/Cabelo6.png" alt="Liso sedoso" loading="lazy"></div><figcaption><b>06</b>Liso sedoso</figcaption></figure>
     </div>
-    <div class="gallery-item" onclick="openLightbox('images/Cabelo2.png')">
-      <img src="images/Cabelo2.png" alt="Penteado 2" />
-      <div class="gallery-item-overlay"><span>Liso &amp; Meio-Rabo</span></div>
-    </div>
-    <div class="gallery-item" onclick="openLightbox('images/Cabelo3.png')">
-      <img src="images/Cabelo3.png" alt="Penteado 3" />
-      <div class="gallery-item-overlay"><span>Coloração Mechas</span></div>
-    </div>
-    <div class="gallery-item" onclick="openLightbox('images/Cabelo4.png')">
-      <img src="images/Cabelo4.png" alt="Penteado 4" />
-      <div class="gallery-item-overlay"><span>Loiro &amp; Caracóis</span></div>
-    </div>
-    <div class="gallery-item" onclick="openLightbox('images/Cabelo5.png')">
-      <img src="images/Cabelo5.png" alt="Penteado 5" />
-      <div class="gallery-item-overlay"><span>Ondas Naturais</span></div>
-    </div>
-    <div class="gallery-item" onclick="openLightbox('images/Cabelo6.png')">
-      <img src="images/Cabelo6.png" alt="Penteado 6" />
-      <div class="gallery-item-overlay"><span>Liso Sedoso</span></div>
-    </div>
-  </div>
 
-  <div class="gallery" id="tab-casamento">
-    <div class="gallery-item" onclick="openLightbox('images/Casamento1.png')">
-      <img src="images/Casamento1.png" alt="Casamento 1" />
-      <div class="gallery-item-overlay"><span>Penteado de Noiva</span></div>
-    </div>
-    <div class="gallery-item" onclick="openLightbox('images/Casamento2.png')">
-      <img src="images/Casamento2.png" alt="Casamento 2" />
-      <div class="gallery-item-overlay"><span>Noiva Natural</span></div>
-    </div>
-    <div class="gallery-item" onclick="openLightbox('images/Casamento3.png')">
-      <img src="images/Casamento3.png" alt="Casamento 3" />
-      <div class="gallery-item-overlay"><span>Coque Romântico</span></div>
+    <div class="gallery" id="tab-casamento" role="tabpanel" hidden>
+      <figure class="shot" data-src="images/Casamento1.png"><div class="frame"><img src="images/Casamento1.png" alt="Penteado de noiva" loading="lazy"></div><figcaption><b>01</b>Penteado de noiva</figcaption></figure>
+      <figure class="shot" data-src="images/Casamento2.png"><div class="frame"><img src="images/Casamento2.png" alt="Noiva natural" loading="lazy"></div><figcaption><b>02</b>Noiva natural</figcaption></figure>
+      <figure class="shot" data-src="images/Casamento3.png"><div class="frame"><img src="images/Casamento3.png" alt="Coque romântico" loading="lazy"></div><figcaption><b>03</b>Coque romântico</figcaption></figure>
     </div>
   </div>
 </section>
 
 <!-- AVALIAÇÕES -->
-<section class="reviews fade-up" id="avaliacoes">
-  <p class="section-label">Google Reviews</p>
-  <h2 class="section-title">O que dizem as <em>clientes</em></h2>
-  <div class="divider"></div>
+<section id="avaliacoes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-kicker"><b>03</b>Avaliações</p>
+      <h2 class="sec-title">O que dizem as <em>clientes</em></h2>
+    </div>
 
-  <div class="reviews-score">
-    <div class="score-num">4,6</div>
-    <div class="score-info">
-      <div class="score-stars">★★★★½</div>
-      <p>31 avaliações verificadas</p>
-    </div>
-  </div>
+    <div class="reviews-grid">
+      <aside class="g-summary reveal">
+        <div class="g-summary-head">
+          <svg class="g-logo"><use href="#g"/></svg>
+          <span><strong>Avaliações Google</strong><br>Soraia Santos Cabeleireiro</span>
+        </div>
+        <div>
+          <div class="g-score">
+            <span class="g-score-num">4,6</span>
+            <span class="stars" style="--r:4.6" aria-label="4,6 em 5 estrelas">★★★★★</span>
+          </div>
+          <p class="g-count">Com base em 31 avaliações públicas</p>
+        </div>
+        <div class="g-actions">
+          <!-- Substitua pelo link do seu perfil Google (Perfil da Empresa → Partilhar) para abrir diretamente nas avaliações -->
+          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Soraia+Santos+Cabeleireiro+Ferreiros+Braga" target="_blank" rel="noopener">Ver todas no Google</a>
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Soraia+Santos+Cabeleireiro+Ferreiros+Braga" target="_blank" rel="noopener">Deixar avaliação</a>
+          <p class="g-note">Excertos de avaliações publicadas no Google. A pontuação e o número de avaliações são os do perfil público do salão.</p>
+        </div>
+      </aside>
 
-  <div class="reviews-grid">
-    <div class="review-card">
-      <div class="review-stars">★★★★★</div>
-      <p class="review-text">"Um estabelecimento profissional e acessível. Sinto-me sempre bem recebida e o resultado fala por si."</p>
-      <p class="review-author">Cliente Google</p>
-    </div>
-    <div class="review-card">
-      <div class="review-stars">★★★★★</div>
-      <p class="review-text">"Atendimento 5 estrelas, tudo que se precisa tem lá. Recomendo de olhos fechados!"</p>
-      <p class="review-author">Cliente Google</p>
-    </div>
-    <div class="review-card">
-      <div class="review-stars">★★★★★</div>
-      <p class="review-text">"Recomendo pelo profissionalismo, perfeição e simpatia. A Soraia tem um talento incrível."</p>
-      <p class="review-author">Cliente Google</p>
+      <div class="review-list">
+        <!-- Para cada avaliação: copie do Google o nome (ex.: "Ana M."), a inicial e a data ("há 3 meses") -->
+        <article class="review reveal">
+          <div class="review-top">
+            <span class="avatar" style="background:#B84A39">C</span>
+            <div class="review-who">
+              <p class="review-name">Cliente Google</p>
+              <p class="review-sub">Avaliação no Google</p>
+            </div>
+            <svg class="g-logo"><use href="#g"/></svg>
+          </div>
+          <span class="stars" aria-label="5 estrelas">★★★★★</span>
+          <p class="review-text">Recomendo pelo profissionalismo, perfeição e simpatia. A Soraia tem um talento incrível.</p>
+          <p class="review-foot"><svg class="g-logo"><use href="#g"/></svg>Publicada no Google</p>
+        </article>
+
+        <article class="review reveal">
+          <div class="review-top">
+            <span class="avatar" style="background:#5E6B5A">C</span>
+            <div class="review-who">
+              <p class="review-name">Cliente Google</p>
+              <p class="review-sub">Avaliação no Google</p>
+            </div>
+            <svg class="g-logo"><use href="#g"/></svg>
+          </div>
+          <span class="stars" aria-label="5 estrelas">★★★★★</span>
+          <p class="review-text">Um estabelecimento profissional e acessível. Sinto-me sempre bem recebida e o resultado fala por si.</p>
+          <p class="review-foot"><svg class="g-logo"><use href="#g"/></svg>Publicada no Google</p>
+        </article>
+
+        <article class="review reveal">
+          <div class="review-top">
+            <span class="avatar" style="background:#8C7660">C</span>
+            <div class="review-who">
+              <p class="review-name">Cliente Google</p>
+              <p class="review-sub">Avaliação no Google</p>
+            </div>
+            <svg class="g-logo"><use href="#g"/></svg>
+          </div>
+          <span class="stars" aria-label="5 estrelas">★★★★★</span>
+          <p class="review-text">Atendimento 5 estrelas, tudo o que se precisa tem lá. Recomendo de olhos fechados!</p>
+          <p class="review-foot"><svg class="g-logo"><use href="#g"/></svg>Publicada no Google</p>
+        </article>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- CONTACTO -->
-<section class="contact fade-up" id="contacto">
-  <div>
-    <p class="section-label">Localização</p>
-    <h2 class="section-title">Venha <em>visitar-nos</em></h2>
-    <div class="divider"></div>
-
-    <div class="contact-info-item">
-      <div class="contact-icon">📍</div>
-      <div>
-        <p class="contact-label">Morada</p>
-        <p class="contact-value">R. do Cruzeiro 130<br>Ferreiros, 4700-134 Braga</p>
+<section class="contact" id="contacto">
+  <div class="contact-bg" role="img" aria-label="Fachada do salão na Rua do Cruzeiro, Ferreiros"></div>
+  <div class="wrap">
+    <div class="contact-info reveal">
+      <div class="sec-head">
+        <p class="sec-kicker"><b>04</b>Contacto</p>
+        <h2 class="sec-title">Venha <em>visitar-nos</em></h2>
+      </div>
+      <ul class="info-list">
+        <li>
+          <span class="info-label">Morada</span>
+          <span class="info-value">R. do Cruzeiro 130<small>Ferreiros, 4700-134 Braga</small></span>
+        </li>
+        <li>
+          <span class="info-label">Telefone</span>
+          <span class="info-value"><a href="tel:+351913869754">913 869 754</a><small>Chamada para a rede móvel nacional</small></span>
+        </li>
+        <li>
+          <span class="info-label">Horário</span>
+          <span class="info-value">Ter – Sex · 9h – 19h<br>Sábado · 9h – 17h<small>Domingo e segunda: encerrado</small></span>
+        </li>
+      </ul>
+      <div class="contact-ctas">
+        <button class="btn btn-primary" data-open-modal>Marcar agora</button>
+        <a class="btn btn-ghost-light" href="https://wa.me/351913869754?text=Ol%C3%A1%20Soraia%2C%20gostaria%20de%20fazer%20uma%20marca%C3%A7%C3%A3o." target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
 
-    <div class="contact-info-item">
-      <div class="contact-icon">📞</div>
-      <div>
-        <p class="contact-label">Telefone</p>
-        <p class="contact-value"><a href="tel:913869754" style="color:inherit;text-decoration:none;">913 869 754</a></p>
+    <div class="map-col reveal">
+      <div class="map-card">
+        <a class="map-circle" href="https://www.google.com/maps/search/?api=1&query=R.+do+Cruzeiro+130%2C+4700-134+Ferreiros%2C+Braga" target="_blank" rel="noopener" aria-label="Abrir localização no Google Maps">
+          <iframe
+            src="https://maps.google.com/maps?q=R.%20do%20Cruzeiro%20130%2C%204700-134%20Ferreiros%2C%20Braga&z=16&output=embed"
+            title="Mapa do salão" loading="lazy" tabindex="-1"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </a>
+        <span class="map-label">Rua do Cruzeiro, 130</span>
+        <a class="btn btn-light" href="https://www.google.com/maps/dir/?api=1&destination=R.+do+Cruzeiro+130%2C+4700-134+Ferreiros%2C+Braga" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          Abrir no Google Maps
+        </a>
       </div>
     </div>
-
-    <div class="contact-info-item">
-      <div class="contact-icon">🕐</div>
-      <div>
-        <p class="contact-label">Horário</p>
-        <p class="contact-value">Ter – Sex: 9h – 19h<br>Sábado: 9h – 17h</p>
-      </div>
-    </div>
-  </div>
-
-  <div>
-    <iframe
-      class="contact-map"
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3030.0!2d-8.447!3d41.55!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sR.+do+Cruzeiro+130%2C+Ferreiros%2C+4700-134+Braga!5e0!3m2!1spt!2spt!4v1"
-      allowfullscreen="" loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
-  <span class="footer-logo">Soraia Santos</span>
-  <div class="footer-socials">
-    <a href="https://www.instagram.com/cabeleireirosoraiasantos/" target="_blank" rel="noopener" class="footer-social-link" title="Instagram">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-    </a>
-    <a href="https://www.facebook.com/cabeleireirosoraiasantos/?locale=pt_PT" target="_blank" rel="noopener" class="footer-social-link" title="Facebook">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-    </a>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <p class="footer-brand">Soraia <em>Santos</em></p>
+        <p>Cabeleireiro em Ferreiros, Braga.<br>Atendimento exclusivamente por marcação.</p>
+      </div>
+      <div>
+        <p class="footer-h">Visite</p>
+        <p>R. do Cruzeiro 130<br>4700-134 Ferreiros, Braga</p>
+      </div>
+      <div>
+        <p class="footer-h">Horário</p>
+        <ul><li>Ter – Sex · 9h – 19h</li><li>Sábado · 9h – 17h</li></ul>
+      </div>
+      <div>
+        <p class="footer-h">Siga</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/cabeleireirosoraiasantos/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/cabeleireirosoraiasantos/?locale=pt_PT" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Soraia Santos Cabeleireiro</span>
+      <span>Ferreiros · Braga · Portugal</span>
+    </div>
   </div>
-  <p>© 2025 Soraia Santos Cabeleireiro · Ferreiros, Braga</p>
 </footer>
 
+<!-- MODAL DE MARCAÇÃO -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <button class="modal-close" data-close-modal aria-label="Fechar">×</button>
+    <h3 id="modal-title">Fazer <em>marcação</em></h3>
+    <p class="modal-sub">Escolha como prefere falar com a Soraia.</p>
+    <a href="tel:+351913869754" class="modal-opt">
+      <span class="modal-opt-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+      <span><small>Telefonar</small><strong>913 869 754</strong></span>
+      <span class="arrow">→</span>
+    </a>
+    <a href="https://wa.me/351913869754?text=Ol%C3%A1%20Soraia%2C%20gostaria%20de%20fazer%20uma%20marca%C3%A7%C3%A3o." target="_blank" rel="noopener" class="modal-opt">
+      <span class="modal-opt-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+      <span><small>WhatsApp</small><strong>Enviar mensagem</strong></span>
+      <span class="arrow">→</span>
+    </a>
+    <p class="modal-hours">Ter – Sex 9h–19h · Sábado 9h–17h</p>
+  </div>
+</div>
+
 <!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()">×</button>
-  <img id="lightbox-img" src="" alt="Imagem ampliada" />
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <button class="lightbox-close" aria-label="Fechar">×</button>
+  <img id="lightbox-img" src="" alt="">
 </div>
 
 <script>
-  // Nav hamburger
-  function toggleNav() {
-    const links = document.getElementById('nav-links');
-    const btn = document.getElementById('hamburger-btn');
-    const isOpen = links.classList.toggle('open');
-    btn.textContent = isOpen ? '✕' : '☰';
+  // Menu (telemóvel)
+  const nav = document.getElementById('nav');
+  const navToggle = document.getElementById('nav-toggle');
+  function setNav(open) {
+    nav.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   }
-  function closeNav() {
-    document.getElementById('nav-links').classList.remove('open');
-    document.getElementById('hamburger-btn').textContent = '☰';
-  }
+  navToggle.addEventListener('click', () => setNav(!nav.classList.contains('open')));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => setNav(false)));
 
-  // Theme toggle
-  function toggleTheme() {
-    const isDark = document.body.classList.toggle('dark');
-    document.getElementById('theme-btn').textContent = isDark ? '☀️' : '🌙';
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  }
-  // Restore saved theme
-  if (localStorage.getItem('theme') === 'dark') {
-    document.body.classList.add('dark');
-    document.getElementById('theme-btn').textContent = '☀️';
-  }
+  // Modal de marcação
+  const modal = document.getElementById('modal');
+  document.querySelectorAll('[data-open-modal]').forEach(b => b.addEventListener('click', () => { setNav(false); modal.classList.add('open'); }));
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.hasAttribute('data-close-modal')) modal.classList.remove('open'); });
 
-  // Appointment modal
-  function openModal() {
-    document.getElementById('appt-modal').classList.add('open');
-  }
-  function closeModal(e) {
-    if (e.target === document.getElementById('appt-modal')) {
-      document.getElementById('appt-modal').classList.remove('open');
-    }
-  }
-
-  // Tabs
-  function switchTab(tab) {
-    document.querySelectorAll('.gallery').forEach(g => g.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + tab).classList.add('active');
-    event.target.classList.add('active');
-  }
+  // Separadores do portfólio
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t === tab));
+      document.querySelectorAll('.gallery').forEach(g => g.hidden = g.id !== 'tab-' + tab.dataset.tab);
+    });
+  });
 
   // Lightbox
-  function openLightbox(src) {
-    document.getElementById('lightbox-img').src = src;
-    document.getElementById('lightbox').classList.add('open');
-  }
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('.shot').forEach(s => s.addEventListener('click', () => {
+    lbImg.src = s.dataset.src;
+    lbImg.alt = s.querySelector('img').alt;
+    lb.classList.add('open');
+  }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
 
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { lb.classList.remove('open'); modal.classList.remove('open'); setNav(false); }
+  });
 
-  // Scroll animations
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); }
-    });
-  }, { threshold: 0.1 });
+  // Ano automático
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  // Revelação suave ao fazer scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
